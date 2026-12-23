@@ -1,0 +1,134 @@
+name: Release OAKS Plugin
+
+on:
+  push:
+    tags:
+      - '*-v*'
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build-attest-publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Parse plugin tag and verify package.json version
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PLUGIN_ID="${TAG%-v*}"
+          TAG_VER="${TAG##*-v}"
+          VER_TAG="v${TAG_VER}"
+          PLUGIN_DIR="plugins/${PLUGIN_ID}"
+
+          if [ ! -f "${PLUGIN_DIR}/package.json" ]; then
+            echo "No plugin found at ${PLUGIN_DIR} for tag ${TAG}" >&2
+            exit 1
+          fi
+
+          PKG_VER="$(node -p "JSON.parse(require('fs').readFileSync('${PLUGIN_DIR}/package.json','utf8')).version")"
+          if [ "$TAG_VER" != "$PKG_VER" ]; then
+            echo "Tag ${TAG} (${TAG_VER}) does not match ${PLUGIN_DIR}/package.json version (${PKG_VER})" >&2
+            exit 1
+          fi
+
+          {
+            echo "plugin_id=${PLUGIN_ID}"
+            echo "ver_tag=${VER_TAG}"
+            echo "plugin_dir=${PLUGIN_DIR}"
+          } >> "$GITHUB_OUTPUT"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm build:packages
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      - name: Build bundle and assemble release manifest
+        env:
+          PLUGIN_ID: ${{ steps.meta.outputs.plugin_id }}
+          VER_TAG: ${{ steps.meta.outputs.ver_tag }}
+          PLUGIN_DIR: ${{ steps.meta.outputs.plugin_dir }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          OWNER_LOWER="$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')"
+          BUNDLE_URL="https://${OWNER_LOWER}.github.io/${REPO}/${PLUGIN_ID}/${VER_TAG}/plugin.js"
+          pnpm --dir "$PLUGIN_DIR" exec oaks pack \
+            --entry src/index.ts \
+            --out dist/plugin.js \
+            --manifest manifest.json \
+            --manifest-out dist/manifest.json \
+            --bundle-url "$BUNDLE_URL"
+          pnpm --dir "$PLUGIN_DIR" exec oaks validate \
+            --manifest dist/manifest.json \
+            --bundle dist/plugin.js
+
+      - name: Attest SLSA build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ steps.meta.outputs.plugin_dir }}/dist/plugin.js
+
+      - name: Publish immutable versioned bundle to gh-pages
+        env:
+          PLUGIN_ID: ${{ steps.meta.outputs.plugin_id }}
+          VER_TAG: ${{ steps.meta.outputs.ver_tag }}
+          PLUGIN_DIR: ${{ steps.meta.outputs.plugin_dir }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          OWNER_LOWER="$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')"
+          PAGES_BASE="https://${OWNER_LOWER}.github.io/${REPO}"
+          BUNDLE_URL="${PAGES_BASE}/${PLUGIN_ID}/${VER_TAG}/plugin.js"
+          MANIFEST_URL="${PAGES_BASE}/${PLUGIN_ID}/${VER_TAG}/manifest.json"
+          SHA256="$(node -p "JSON.parse(require('fs').readFileSync('${PLUGIN_DIR}/dist/manifest.json','utf8')).sha256")"
+
+          GH_PAGES_DIR="$(mktemp -d)"
+          if git fetch origin gh-pages:refs/remotes/origin/gh-pages 2>/dev/null; then
+            git worktree add "$GH_PAGES_DIR" origin/gh-pages
+            git -C "$GH_PAGES_DIR" checkout -B gh-pages
+          else
+            git worktree add --orphan -b gh-pages "$GH_PAGES_DIR"
+          fi
+
+          DEST_DIR="${GH_PAGES_DIR}/${PLUGIN_ID}/${VER_TAG}"
+          if [ -d "$DEST_DIR" ]; then
+            echo "Version ${PLUGIN_ID}/${VER_TAG} already exists on gh-pages; refusing to overwrite immutable release." >&2
+            exit 1
+          fi
+
+          mkdir -p "$DEST_DIR"
+          cp "${PLUGIN_DIR}/dist/plugin.js" "${DEST_DIR}/plugin.js"
+          cp "${PLUGIN_DIR}/dist/manifest.json" "${DEST_DIR}/manifest.json"
+          touch "${GH_PAGES_DIR}/.nojekyll"
+
+          git -C "$GH_PAGES_DIR" config user.name "github-actions[bot]"
+          git -C "$GH_PAGES_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$GH_PAGES_DIR" add "${PLUGIN_ID}/${VER_TAG}" .nojekyll
+          git -C "$GH_PAGES_DIR" commit -m "Publish ${PLUGIN_ID} ${VER_TAG}"
+          git -C "$GH_PAGES_DIR" push origin gh-pages
+
+          {
+            echo "### Published \`${PLUGIN_ID}\` ${VER_TAG}"
+            echo ""
+            echo "- **Bundle URL:** \`${BUNDLE_URL}\`"
+            echo "- **Manifest URL:** \`${MANIFEST_URL}\`"
+            echo "- **SHA-256:** \`${SHA256}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

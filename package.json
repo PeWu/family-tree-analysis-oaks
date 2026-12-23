@@ -1,0 +1,27 @@
+{
+  "name": "family-tree-analysis-oaks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PeWu/family-tree-analysis-oaks.git"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build:packages": "pnpm --filter './packages/*' build",
+    "build": "pnpm build:packages && pnpm --filter './plugins/*' build",
+    "validate": "pnpm --filter './plugins/*' validate",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@oaksjs/devtools": "^0.3.3",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

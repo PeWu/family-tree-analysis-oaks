@@ -1,0 +1,23 @@
+{
+  "name": "ancestor-lives-timeline-oaks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PeWu/family-tree-analysis-oaks.git",
+    "directory": "plugins/ancestor-lives-timeline-oaks"
+  },
+  "scripts": {
+    "dev": "oaks dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "oaks pack --entry src/index.ts --out dist/plugin.js --manifest manifest.json --manifest-out dist/manifest.json",
+    "validate": "oaks validate --manifest dist/manifest.json"
+  },
+  "dependencies": {
+    "@oaksjs/plugin": "^0.1.8",
+    "family-tree-analysis-core": "workspace:*"
+  }
+}

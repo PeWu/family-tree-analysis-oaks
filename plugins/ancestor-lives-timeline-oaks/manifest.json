@@ -1,0 +1,20 @@
+{
+  "id": "ancestor-lives-timeline-oaks",
+  "title": "Ancestor Lives Timeline",
+  "description": "Side-by-side ancestor lifespan Gantt chart comparing direct ancestors across paternal and maternal lines against selectable historical era markers, with portraits and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (ported from Alastair Campbell / family-tree-analysis)",
+  "homepageUrl": "https://github.com/PeWu/family-tree-analysis-oaks/tree/main/plugins/ancestor-lives-timeline-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": ["hub"],
+  "capabilities": {
+    "queries": ["getAncestors", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "locales": {
+    "pl": {
+      "title": "Oś czasu życia przodków",
+      "description": "Wykres Gantta porównujący długości życia bezpośrednich przodków w linii ojca i matki na tle wybranych wydarzeń historycznych, z portretami oraz eksportem do SVG, PNG i druku."
+    }
+  }
+}

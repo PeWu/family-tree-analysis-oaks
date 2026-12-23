@@ -1,0 +1,228 @@
+/* Ancestor Lives Timeline — OAKS v1 Plugin Styles */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--fta-paper);
+  color: var(--fta-ink);
+  font-family: var(--fta-font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.lt-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lt-infobar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 7px 16px;
+  background: var(--fta-paper-deep);
+  border-bottom: 1px solid var(--fta-rule);
+}
+
+.lt-summary {
+  font-size: 12px;
+  color: var(--fta-ink-soft);
+  min-width: 0;
+}
+
+.lt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--fta-ink-soft);
+}
+
+.lt-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lt-swatch i {
+  display: inline-block;
+  width: 12px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.lt-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 12px 16px 18px;
+}
+
+.lt-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.lt-chart-box {
+  width: 100%;
+}
+
+.lt-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lt-bar {
+  cursor: pointer;
+  outline: none;
+}
+
+.lt-bar:focus-visible .lt-bar-rect {
+  stroke: var(--fta-sea);
+  stroke-width: 2.2;
+}
+
+.lt-empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--fta-ink-soft);
+  font-family: var(--fta-font-serif);
+  font-size: 15px;
+}
+
+.lt-inspector {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--fta-rule);
+  background: var(--fta-paper-deep);
+  padding: 9px 16px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+}
+
+.lt-inspector-inner {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lt-inspector-empty {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  font-size: 12.5px;
+  color: var(--fta-ink-soft);
+}
+
+.lt-face {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid var(--fta-rule);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fta-surface);
+  color: var(--fta-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lt-inspector-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lt-inspector-main {
+  font-size: 13.5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.lt-years {
+  font-variant-numeric: tabular-nums;
+  color: var(--fta-ink-soft);
+}
+
+.lt-place {
+  color: var(--fta-ink-soft);
+  font-size: 12.5px;
+}
+
+.lt-inspector-meta {
+  font-size: 12px;
+  color: var(--fta-ink-soft);
+  margin-top: 1px;
+}
+
+.lt-btn {
+  border: 1px solid var(--fta-rule);
+  background: var(--fta-surface);
+  color: var(--fta-ink);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-family: var(--fta-font-sans);
+  font-size: 12px;
+  cursor: pointer;
+  flex: none;
+  white-space: nowrap;
+}
+
+.lt-btn:hover {
+  border-color: var(--fta-sea);
+  color: var(--fta-sea);
+}
+
+.lt-btn:focus-visible {
+  outline: 2px solid var(--fta-sea);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .lt-infobar {
+    padding: 6px 10px;
+  }
+
+  .lt-scroll {
+    padding: 8px 10px 14px;
+  }
+
+  .lt-inspector {
+    padding: 8px 10px;
+  }
+
+  .lt-inspector-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lt-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
