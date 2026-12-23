@@ -1,0 +1,44 @@
+{
+  "id": "ancestor-lives-timeline-oaks",
+  "title": "Ancestor Lives Timeline",
+  "description": "Side-by-side ancestor lifespan Gantt chart comparing direct ancestors across paternal and maternal lines against selectable historical era markers, with portraits and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (ported from Alastair Campbell / family-tree-analysis)",
+  "homepageUrl": "https://github.com/PeWu/family-tree-analysis-oaks/tree/main/plugins/ancestor-lives-timeline-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": [
+    "hub"
+  ],
+  "capabilities": {
+    "queries": [
+      "getAncestors",
+      "getPeople"
+    ],
+    "requiresCompleteDataset": false
+  },
+  "locales": {
+    "pl": {
+      "title": "Oś czasu życia przodków",
+      "description": "Wykres Gantta porównujący długości życia bezpośrednich przodków w linii ojca i matki na tle wybranych wydarzeń historycznych, z portretami oraz eksportem do SVG, PNG i druku.",
+      "readme": "Wykres długości życia bezpośrednich przodków obok siebie, przeniesiony z **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT, Copyright © 2026 Alastair Campbell) dla hostów OAKS v1 działających offline.\n\n### Najważniejsze funkcje\n\n- **Nakładanie się pokoleń**: każdy bezpośredni przodek przedstawiony jest jako poziomy pasek od urodzenia do śmierci, co od razu pokazuje, kto żył w tym samym czasie.\n- **Kolory linii ojca i matki**: kolor morski dla linii ojca, wrzosowy dla linii matki oraz półprzezroczyste paski dla szacowanych dat urodzenia lub śmierci.\n- **Znaczniki historyczne**: do wyboru zestawy **Świat**, **Wielka Brytania i Irlandia** (spisy ludności i wielki głód), **Polska i Europa Środkowa**, **Stany Zjednoczone** lub **Brak**.\n- **Podgląd szczegółów i eksport**: najedź lub kliknij dowolny pasek, aby zobaczyć portret, lata życia, wiek, miejsce urodzenia i ścieżkę pokrewieństwa; kliknij dwukrotnie, aby ustawić osobę jako główną; eksportuj do **SVG**, **PNG** lub druku HTML."
+    }
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "repositoryUrl": "https://github.com/PeWu/family-tree-analysis-oaks",
+  "readme": "Side-by-side ancestor lifespan timeline ported from **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT, Copyright © 2026 Alastair Campbell) for offline OAKS v1 hosts.\n\n### Highlights\n\n- **Visual overlap of generations**: each direct ancestor is drawn as a horizontal bar from birth to death, immediately showing who was alive at the same time.\n- **Paternal vs. maternal color-coding**: sea-blue for father's side, heather-purple for mother's side, and translucent bars where birth or death dates are estimated.\n- **Historical context markers**: switch between **World**, **British & Irish** (censuses & Irish Famine), **Polish & Central European**, **United States**, or **None**.\n- **Interactive inspection & exports**: hover or click any bar to inspect portrait, dates, age, birthplace, and lineage path; double-click to re-root on that ancestor; export as **SVG**, **PNG**, or printable HTML.",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-23",
+      "changes": [
+        "Initial OAKS v1 release of Ancestor Lives Timeline ported from Alastair Campbell's `family-tree-analysis`",
+        "Selectable historical context markers (World, British & Irish, Polish & Central European, US, None), generation/chronological row ordering, and configurable generation depth (4–8)",
+        "In-place bar selection with reliable double-click re-rooting, portrait inspector footer, keyboard navigation, EN/PL localization, light/dark themes, and SVG, PNG, and printable HTML exports"
+      ]
+    }
+  ],
+  "releaseDate": "2026-12-23",
+  "bundleUrl": "https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.0/plugin.js",
+  "sha256": "a34fd3550e51832b1dfe5293d0f55fbcd8e49f61cc0106c985336485924914ba"
+}
