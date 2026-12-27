@@ -1,0 +1,107 @@
+{
+  "id": "ancestor-lives-timeline-oaks",
+  "title": "Ancestor Lives Timeline",
+  "description": "Side-by-side ancestor lifespan Gantt chart comparing direct ancestors across paternal and maternal lines against selectable historical era markers, with portraits and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (ported from Alastair Campbell / family-tree-analysis)",
+  "homepageUrl": "https://github.com/PeWu/family-tree-analysis-oaks/tree/main/plugins/ancestor-lives-timeline-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": [
+    "hub"
+  ],
+  "capabilities": {
+    "queries": [
+      "getAncestors",
+      "getPeople"
+    ],
+    "requiresCompleteDataset": false
+  },
+  "locales": {
+    "bg": {
+      "title": "Времева линия на предците",
+      "description": "Диаграма на Гант, сравняваща продължителността на живота на преките предци по бащина и майчина линия на фона на избираеми исторически маркери, с портрети и експорт в SVG, PNG и за печат.",
+      "readme": "Времева линия на продължителността на живота на предците една до друга, пренесена от **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (лиценз MIT, Copyright © 2026 Alastair Campbell).\n\n### Основни възможности\n\n- **Визуално застъпване на поколенията:** Всеки пряк предък е показан като хоризонтална лента от раждането до смъртта, което веднага разкрива кой е живял по едно и също време.\n- **Цветово кодиране по бащина и майчина линия:** Морскосиньо за бащината линия, вересово лилаво за майчината линия и полупрозрачни ленти при приблизителни дати на раждане или смърт.\n- **Исторически маркери:** Превключвайте между **Свят**, **Великобритания и Ирландия** (преброявания и Ирландският глад), **Полша и Централна Европа**, **Съединени щати** или **Без маркери**.\n- **Преглед на подробности и експорт:** Посочете или щракнете върху която и да е лента, за да видите портрет, дати, възраст, родно място и родствена линия; експортирайте като **SVG**, **PNG** или HTML за печат."
+    },
+    "cs": {
+      "title": "Časová osa životů předků",
+      "description": "Ganttův diagram porovnávající délky života přímých předků v otcově a matčině linii na pozadí volitelných historických značek, s portréty a exportem do SVG, PNG a tisku.",
+      "readme": "Časová osa délek života přímých předků vedle sebe, přenesená z projektu **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (licence MIT, Copyright © 2026 Alastair Campbell).\n\n### Hlavní funkce\n\n- **Vizuální překryv generací:** Každý přímý předek je zobrazen jako vodorovný pruh od narození po úmrtí, takže okamžitě vidíte, kdo žil ve stejnou dobu.\n- **Barevné rozlišení otcovy a matčiny linie:** Mořská modř pro otcovu stranu, vřesová fialová pro matčinu stranu a poloprůhledné pruhy pro odhadnutá data narození nebo úmrtí.\n- **Historické značky:** Přepínejte mezi sadami **Svět**, **Británie a Irsko** (sčítání lidu a irský hladomor), **Polsko a střední Evropa**, **Spojené státy** nebo **Žádné**.\n- **Náhled podrobností a export:** Najeďte nebo klikněte na libovolný pruh a zobrazte portrét, data, věk, místo narození a cestu příbuzenství; exportujte jako **SVG**, **PNG** nebo HTML pro tisk."
+    },
+    "de": {
+      "title": "Zeitstrahl der Vorfahren",
+      "description": "Gantt-Diagramm zum Vergleich der Lebensspannen direkter Vorfahren väterlicher- und mütterlicherseits vor wählbaren historischen Markierungen, mit Porträts sowie SVG-, PNG- und Druckexport.",
+      "readme": "Übersichtlicher Zeitstrahl der Lebensspannen direkter Vorfahren, portiert aus **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT-Lizenz, Copyright © 2026 Alastair Campbell).\n\n### Highlights\n\n- **Sichtbare Überschneidung der Generationen:** Jeder direkte Vorfahre wird als horizontaler Balken von der Geburt bis zum Tod dargestellt, sodass sofort erkennbar ist, wer gleichzeitig lebte.\n- **Farbcodierung nach väterlicher und mütterlicher Linie:** Meerblau für die väterliche Seite, Heideviolett für die mütterliche Seite und halbtransparente Balken bei geschätzten Geburts- oder Sterbedaten.\n- **Historische Markierungen:** Wechseln Sie zwischen **Welt**, **Britisch & Irisch** (Volkszählungen und Irische Hungersnot), **Polen & Mitteleuropa**, **Vereinigte Staaten** oder **Keine**.\n- **Details & Export:** Fahren Sie über einen Balken oder klicken Sie darauf, um Porträt, Daten, Alter, Geburtsort und Abstammungspfad anzusehen; exportieren Sie als **SVG**, **PNG** oder druckbares HTML."
+    },
+    "es": {
+      "title": "Línea temporal de ancestros",
+      "description": "Diagrama de Gantt que compara la duración de vida de ancestros directos por línea paterna y materna frente a marcadores históricos seleccionables, con retratos y exportación a SVG, PNG e impresión.",
+      "readme": "Línea temporal comparativa de la duración de vida de los ancestros, adaptada de **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (licencia MIT, Copyright © 2026 Alastair Campbell).\n\n### Aspectos destacados\n\n- **Solapamiento visual de generaciones:** Cada ancestro directo se muestra como una barra horizontal desde el nacimiento hasta la defunción, revelando de inmediato quién vivió al mismo tiempo.\n- **Codificación por colores paterna y materna:** Azul marino para la línea paterna, púrpura brezo para la línea materna y barras translúcidas cuando las fechas de nacimiento o defunción son estimadas.\n- **Marcadores de contexto histórico:** Alterne entre **Mundial**, **Británico e irlandés** (censos y hambruna irlandesa), **Polaco y centroeuropeo**, **Estados Unidos** o **Ninguno**.\n- **Inspección y exportación:** Pase el cursor o haga clic en cualquier barra para ver retrato, fechas, edad, lugar de nacimiento y línea de parentesco; exporte como **SVG**, **PNG** o HTML imprimible."
+    },
+    "fi": {
+      "title": "Esivanhempien aikajana",
+      "description": "Gantt-kaavio, joka vertailee suorien esivanhempien elinaikoja isän ja äidin puolelta valittavia historiallisia merkintöjä vasten, sisältäen muotokuvat sekä SVG-, PNG- ja tulostusviennin.",
+      "readme": "Rinnakkainen esivanhempien elinaikojen aikajana, portattu projektista **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT-lisenssi, Copyright © 2026 Alastair Campbell).\n\n### Kohokohdat\n\n- **Sukupolvien päällekkäisyys:** Jokainen suora esivanhempi piirretään vaakapalkkina syntymästä kuolemaan, joten näet heti, ketkä elivät samaan aikaan.\n- **Isän ja äidin puolen värikoodaus:** Merensininen isän puolelle, kanervanvioletti äidin puolelle ja läpikuultavat palkit, kun syntymä- tai kuolinaika on arvioitu.\n- **Historialliset merkinnät:** Valitse **Maailma**, **Britannia ja Irlanti** (väestönlaskennat ja Irlannin nälänhätä), **Puola ja Keski-Eurooppa**, **Yhdysvallat** tai **Ei mitään**.\n- **Tietojen tarkastelu ja vienti:** Vie osoitin palkin päälle tai napsauta sitä nähdäksesi muotokuvan, päivämäärät, iän, syntymäpaikan ja sukulinjan; vie muodossa **SVG**, **PNG** tai tulostettava HTML."
+    },
+    "fr": {
+      "title": "Chronologie des ancêtres",
+      "description": "Diagramme de Gantt comparant la durée de vie des ancêtres directs des côtés paternel et maternel face à des repères historiques sélectionnables, avec portraits et exports SVG, PNG et impression.",
+      "readme": "Chronologie comparative des durées de vie des ancêtres, portée depuis **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (licence MIT, Copyright © 2026 Alastair Campbell).\n\n### Points forts\n\n- **Chevauchement visuel des générations :** Chaque ancêtre direct est représenté par une barre horizontale de la naissance au décès, montrant immédiatement qui a vécu à la même époque.\n- **Code couleur paternel et maternel :** Bleu marin pour le côté paternel, violet bruyère pour le côté maternel et barres translucides lorsque les dates de naissance ou de décès sont estimées.\n- **Repères historiques :** Basculez entre **Monde**, **Royaume-Uni et Irlande** (recensements et famine irlandaise), **Pologne et Europe centrale**, **États-Unis** ou **Aucun**.\n- **Inspection et exports :** Survolez ou cliquez sur une barre pour consulter le portrait, les dates, l’âge, le lieu de naissance et la lignée ; exportez en **SVG**, **PNG** ou HTML imprimable."
+    },
+    "hu": {
+      "title": "Ősök élettartam-idővonala",
+      "description": "Gantt-diagram, amely az egyenes ági ősök élettartamát hasonlítja össze apai és anyai ágon választható történelmi jelölőkkel, portrékkal, valamint SVG-, PNG- és nyomtatási exporttal.",
+      "readme": "Az ősök élettartamát egymás mellett összehasonlító idővonal a **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** projektből portolva (MIT licenc, Copyright © 2026 Alastair Campbell).\n\n### Főbb funkciók\n\n- **Generációk vizuális átfedése:** Minden egyenes ági ős a születéstől a halálozásig tartó vízszintes sávként jelenik meg, azonnal megmutatva, kik éltek egy időben.\n- **Apai és anyai ág színkódolása:** Tengerkék az apai oldalnak, hangalila az anyai oldalnak, valamint áttetsző sávok a becsült születési vagy halálozási dátumokhoz.\n- **Történelmi jelölők:** Válasszon a **Világ**, **Brit és ír** (népszámlálások és ír éhínség), **Lengyel és közép-európai**, **Egyesült Államok** vagy **Nincs** készletek közül.\n- **Részletek és exportálás:** Vigye az egeret egy sáv fölé vagy kattintson rá a portré, a dátumok, az életkor, a születési hely és a leszármazási ág megtekintéséhez; exportáljon **SVG**, **PNG** vagy nyomtatható HTML formátumban."
+    },
+    "it": {
+      "title": "Cronologia delle vite degli antenati",
+      "description": "Diagramma di Gantt che confronta la durata di vita degli antenati diretti lungo le linee paterna e materna con marcatori storici selezionabili, ritratti ed esportazione in SVG, PNG e stampa.",
+      "readme": "Cronologia affiancata della durata di vita degli antenati, portata da **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (licenza MIT, Copyright © 2026 Alastair Campbell).\n\n### Punti di forza\n\n- **Sovrapposizione visiva delle generazioni:** Ogni antenato diretto è rappresentato come una barra orizzontale dalla nascita alla morte, mostrando subito chi è vissuto nello stesso periodo.\n- **Codifica a colori paterna e materna:** Blu mare per la linea paterna, viola erica per la linea materna e barre semitrasparenti per le date di nascita o morte stimate.\n- **Marcatori storici:** Scegli tra **Mondo**, **Britannico e irlandese** (censimenti e carestia irlandese), **Polacco e centroeuropeo**, **Stati Uniti** o **Nessuno**.\n- **Dettagli ed esportazione:** Passa il mouse o fai clic su una barra per vedere ritratto, date, età, luogo di nascita e linea di discendenza; esporta in **SVG**, **PNG** o HTML stampabile."
+    },
+    "nl": {
+      "title": "Tijdlijn van voorouders",
+      "description": "Gantt-diagram dat de levensduur van directe voorouders aan vaders- en moederskant vergelijkt met instelbare historische markeringen, inclusief portretten en export naar SVG, PNG en afdruk.",
+      "readme": "Overzichtelijke tijdlijn van de levensduur van directe voorouders naast elkaar, overgezet uit **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT-licentie, Copyright © 2026 Alastair Campbell).\n\n### Hoogtepunten\n\n- **Visuele overlap van generaties:** Elke directe voorouder wordt getekend als een horizontale balk van geboorte tot overlijden, zodat u direct ziet wie tegelijkertijd leefde.\n- **Kleurcodering voor vaders- en moederskant:** Zeeblauw voor vaderskant, heidepaars voor moederskant en halftransparante balken wanneer geboorte- of overlijdensdata zijn geschat.\n- **Historische markeringen:** Kies tussen **Wereld**, **Brits & Iers** (volkstellingen en Ierse hongersnood), **Pools & Centraal-Europees**, **Verenigde Staten** of **Geen**.\n- **Details & export:** Beweeg over een balk of klik erop om portret, data, leeftijd, geboorteplaats en afstammingslijn te bekijken; exporteer als **SVG**, **PNG** of afdrukbare HTML."
+    },
+    "pl": {
+      "title": "Oś czasu życia przodków",
+      "description": "Wykres Gantta porównujący długości życia bezpośrednich przodków w linii ojca i matki na tle wybranych wydarzeń historycznych, z portretami oraz eksportem do SVG, PNG i druku.",
+      "readme": "Wykres długości życia bezpośrednich przodków obok siebie, przeniesiony z **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (licencja MIT, Copyright © 2026 Alastair Campbell).\n\n### Najważniejsze funkcje\n\n- **Nakładanie się pokoleń:** Każdy bezpośredni przodek przedstawiony jest jako poziomy pasek od urodzenia do śmierci, co od razu pokazuje, kto żył w tym samym czasie.\n- **Kolory linii ojca i matki:** Kolor morski dla linii ojca, wrzosowy dla linii matki oraz półprzezroczyste paski dla szacowanych dat urodzenia lub śmierci.\n- **Znaczniki historyczne:** Do wyboru zestawy **Świat**, **Wielka Brytania i Irlandia** (spisy ludności i wielki głód), **Polska i Europa Środkowa**, **Stany Zjednoczone** lub **Brak**.\n- **Podgląd szczegółów i eksport:** Najedź lub kliknij dowolny pasek, aby zobaczyć portret, lata życia, wiek, miejsce urodzenia i ścieżkę pokrewieństwa; eksportuj do **SVG**, **PNG** lub druku HTML."
+    },
+    "pt": {
+      "title": "Linha do tempo dos ancestrais",
+      "description": "Gráfico de Gantt que compara o tempo de vida de ancestrais diretos nos lados paterno e materno com marcadores históricos selecionáveis, retratos e exportação para SVG, PNG e impressão.",
+      "readme": "Linha do tempo comparativa da duração de vida dos ancestrais lado a lado, portada de **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (licença MIT, Copyright © 2026 Alastair Campbell).\n\n### Destaques\n\n- **Sobreposição visual de gerações:** Cada ancestral direto é exibido como uma barra horizontal do nascimento ao falecimento, mostrando imediatamente quem viveu ao mesmo tempo.\n- **Cores para o lado paterno e materno:** Azul-marinho para o lado paterno, roxo-urze para o lado materno e barras translúcidas quando as datas de nascimento ou falecimento são estimadas.\n- **Marcadores históricos:** Alterne entre **Mundo**, **Britânico e irlandês** (censos e fome irlandesa), **Polonês e Europa Central**, **Estados Unidos** ou **Nenhum**.\n- **Inspeção e exportação:** Passe o cursor ou clique em qualquer barra para ver retrato, datas, idade, local de nascimento e linhagem; exporte como **SVG**, **PNG** ou HTML imprimível."
+    },
+    "ru": {
+      "title": "Шкала жизни предков",
+      "description": "Диаграмма Ганта для сравнения продолжительности жизни прямых предков по линиям отца и матери на фоне выбираемых исторических вех, с портретами и экспортом в SVG, PNG и для печати.",
+      "readme": "Сравнительная шкала продолжительности жизни прямых предков, перенесённая из **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (лицензия MIT, Copyright © 2026 Alastair Campbell).\n\n### Основные возможности\n\n- **Наглядное пересечение поколений:** Каждый прямой предок отображается в виде горизонтальной полосы от рождения до смерти, сразу показывая, кто жил в одно время.\n- **Цветовое обозначение линий отца и матери:** Морской синий для линии отца, вересково-лиловый для линии матери и полупрозрачные полосы для приблизительных дат рождения или смерти.\n- **Исторические вехи:** Переключайтесь между наборами **Мир**, **Британия и Ирландия** (переписи и Ирландский голод), **Польша и Центральная Европа**, **США** или **Нет**.\n- **Просмотр деталей и экспорт:** Наведите курсор или нажмите на любую полосу, чтобы увидеть портрет, даты, возраст, место рождения и линию родства; экспортируйте в **SVG**, **PNG** или HTML для печати."
+    },
+    "sv": {
+      "title": "Tidslinje över förfäder",
+      "description": "Gantt-schema som jämför livslängden hos direkta förfäder på faderns och moderns sida mot valbara historiska markörer, med porträtt samt export till SVG, PNG och utskrift.",
+      "readme": "Jämförande tidslinje över direkta förfäders livslängder sida vid sida, portad från **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT-licens, Copyright © 2026 Alastair Campbell).\n\n### Höjdpunkter\n\n- **Visuellt överlapp av generationer:** Varje direkt förfader ritas som en vågrät stapel från födelse till död, vilket genast visar vilka som levde samtidigt.\n- **Färgkodning för faderns och moderns sida:** Havsblått för faderns sida, ljunglila för moderns sida och halvtransparenta staplar där födelse- eller dödsdatum är uppskattade.\n- **Historiska markörer:** Växla mellan **Världen**, **Brittiskt och irländskt** (folkräkningar och den irländska svälten), **Polen och Centraleuropa**, **USA** eller **Inga**.\n- **Detaljer och export:** Hovra eller klicka på valfri stapel för att se porträtt, datum, ålder, födelseort och släktlinje; exportera som **SVG**, **PNG** eller utskriftsvänlig HTML."
+    },
+    "uk": {
+      "title": "Шкала життя предків",
+      "description": "Діаграма Ганта для порівняння тривалості життя прямих предків по лініях батька й матері на тлі вибіркових історичних позначок, із портретами та експортом у SVG, PNG і для друку.",
+      "readme": "Порівняльна шкала тривалості життя прямих предків, перенесена з **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (ліцензія MIT, Copyright © 2026 Alastair Campbell).\n\n### Основні можливості\n\n- **Наочний перетин поколінь:** Кожен прямий предок зображений у вигляді горизонтальної смуги від народження до смерті, що одразу показує, хто жив в один час.\n- **Кольорове кодування ліній батька й матері:** Морський синій для лінії батька, вересово-фіолетовий для лінії матері та напівпрозорі смуги для приблизних дат народження чи смерті.\n- **Історичні позначки:** Перемикайтеся між наборами **Світ**, **Британія та Ірландія** (переписи й Ірландський голод), **Польща та Центральна Європа**, **США** або **Немає**.\n- **Перегляд деталей та експорт:** Наведіть курсор або натисніть на будь-яку смугу, щоб побачити портрет, дати, вік, місце народження та лінію спорідненості; експортуйте у **SVG**, **PNG** або HTML для друку."
+    }
+  },
+  "version": "1.0.0",
+  "license": "MIT",
+  "repositoryUrl": "https://github.com/PeWu/family-tree-analysis-oaks",
+  "readme": "Side-by-side ancestor lifespan timeline ported from **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT license, Copyright © 2026 Alastair Campbell).\n\n### Highlights\n\n- **Visual overlap of generations:** Each direct ancestor is drawn as a horizontal bar from birth to death, immediately showing who was alive at the same time.\n- **Paternal vs. maternal color-coding:** Sea-blue for father's side, heather-purple for mother's side, and translucent bars where birth or death dates are estimated.\n- **Historical context markers:** Switch between **World**, **British & Irish** (censuses & Irish Famine), **Polish & Central European**, **United States**, or **None**.\n- **Inspection & exports:** Hover or click any bar to inspect portrait, dates, age, birthplace, and lineage path; export as **SVG**, **PNG**, or printable HTML.",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-27",
+      "changes": [
+        "Initial stable 1.0.0 release targeting `@oaksjs/plugin` 1.0.0 (pre-1.0.0 history is preserved in git)."
+      ]
+    }
+  ],
+  "releaseDate": "2026-12-27",
+  "bundleUrl": "https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v1.0.0/plugin.js",
+  "sha256": "b0d7cb354f5ce50e8db2af4f49c558f9fce88f4a2b3eb99f3bfa344ce1f6c507"
+}
