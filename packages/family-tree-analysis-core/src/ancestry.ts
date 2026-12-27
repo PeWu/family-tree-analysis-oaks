@@ -4,6 +4,7 @@
  * Licensed under the MIT License
  */
 
+import { normalizeLocale, type SupportedLocale } from './locale.js';
 import type { FtaPerson, FtaTree } from './types.js';
 
 export type Ahnen = Map<number, FtaPerson>;
@@ -36,15 +37,32 @@ export const genOf = (n: number): number => Math.floor(Math.log2(n));
 /** True when n descends from the root's father (even side of the first split). */
 export const paternal = (n: number): boolean => n >= 2 && n.toString(2)[1] === '0';
 
+const LINE_TERMS: Record<SupportedLocale, { self: string; father: string; mother: string }> = {
+  bg: { self: 'основно лице', father: 'баща', mother: 'майка' },
+  cs: { self: 'výchozí osoba', father: 'otec', mother: 'matka' },
+  de: { self: 'Ausgangsperson', father: 'Vater', mother: 'Mutter' },
+  en: { self: 'self', father: 'father', mother: 'mother' },
+  es: { self: 'persona principal', father: 'padre', mother: 'madre' },
+  fi: { self: 'päähenkilö', father: 'isä', mother: 'äiti' },
+  fr: { self: 'personne principale', father: 'père', mother: 'mère' },
+  hu: { self: 'kiinduló személy', father: 'apa', mother: 'anya' },
+  it: { self: 'persona principale', father: 'padre', mother: 'madre' },
+  nl: { self: 'hoofdpersoon', father: 'vader', mother: 'moeder' },
+  pl: { self: 'osoba główna', father: 'ojciec', mother: 'matka' },
+  pt: { self: 'pessoa principal', father: 'pai', mother: 'mãe' },
+  ru: { self: 'основная персона', father: 'отец', mother: 'мать' },
+  sv: { self: 'huvudperson', father: 'far', mother: 'mor' },
+  uk: { self: 'головна особа', father: 'батько', mother: 'мати' },
+};
+
 /** Readable path of sides from root to Ahnentafel number n. */
 export function lineOf(n: number, locale = 'en'): string {
-  const pl = locale.startsWith('pl');
+  const lang = normalizeLocale(locale);
+  const terms = LINE_TERMS[lang];
   const bits = n.toString(2).slice(1);
-  if (bits.length === 0) return pl ? 'osoba główna' : 'self';
-  if (pl) {
-    return [...bits].map((b) => (b === '0' ? 'ojciec' : 'matka')).join(' → ');
-  }
-  return [...bits].map((b) => (b === '0' ? 'father' : 'mother')).join("'s ");
+  if (bits.length === 0) return terms.self;
+  const parts = [...bits].map((b) => (b === '0' ? terms.father : terms.mother));
+  return lang === 'en' ? parts.join("'s ") : parts.join(' → ');
 }
 
 export function ancestorsInGen(

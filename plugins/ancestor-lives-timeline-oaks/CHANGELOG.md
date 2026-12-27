@@ -2,6 +2,16 @@
 
 All notable changes to `ancestor-lives-timeline-oaks` are documented in this file.
 
+## [0.1.1] - 2026-12-27
+
+### Added
+
+- Added translations for 13 additional languages (15 total), covering interface labels, lineage paths, historical markers, and plugin descriptions, with regional locale fallback.
+
+### Changed
+
+- Refined plugin description wording and formatting for clarity.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

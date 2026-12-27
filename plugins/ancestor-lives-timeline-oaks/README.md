@@ -7,7 +7,7 @@ Offline [OAKS v1](https://github.com/PeWu/oaks) lifespan Gantt chart plugin port
 ## Plugin Manifest
 
 ```text
-https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.0/manifest.json
+https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.1/manifest.json
 ```
 
 ## Features
@@ -16,7 +16,7 @@ https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0
 - Marks estimated birth or death years with translucent bars
 - Overlay markers for World, British & Irish, Polish & Central European, or United States historical events
 - Sort by generation (Ahnentafel) or chronologically by birth year
-- Portrait inspector footer, keyboard focus support, double-click re-rooting, light/dark themes, English and Polish localization
+- Portrait inspector footer, keyboard focus support, double-click re-rooting, light/dark themes, 15-language localization
 - Standalone SVG, PNG, and printable HTML exports
 
 ## Development

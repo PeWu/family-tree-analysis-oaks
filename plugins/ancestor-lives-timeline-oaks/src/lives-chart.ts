@@ -77,53 +77,53 @@ export function getTimelinePalette(theme: ThemeMode): TimelinePalette {
 
 /** Returns historical era markers for the selected preset and locale. */
 export function getHistoricalMarkers(setId: MarkerSetId, locale = 'en'): HistoricalMarker[] {
-  const pl = locale.startsWith('pl');
+  const m = getStrings(locale).markers;
   switch (setId) {
     case 'none':
       return [];
     case 'uk':
       return [
-        { year: 1841, label: pl ? 'Spis 1841' : '1841 census', kind: 'census' },
-        { year: 1847, label: pl ? 'Głód w Irlandii' : 'Irish Famine', kind: 'event' },
+        { year: 1841, label: m.census1841, kind: 'census' },
+        { year: 1847, label: m.irishFamine, kind: 'event' },
         { year: 1861, label: '1861', kind: 'census' },
         { year: 1881, label: '1881', kind: 'census' },
         { year: 1901, label: '1901', kind: 'census' },
-        { year: 1914, label: pl ? 'I wojna św.' : 'WWI', kind: 'war' },
+        { year: 1914, label: m.ww1, kind: 'war' },
         { year: 1921, label: '1921', kind: 'census' },
-        { year: 1939, label: pl ? 'II wojna św.' : 'WWII', kind: 'war' },
+        { year: 1939, label: m.ww2, kind: 'war' },
       ];
     case 'poland':
       return [
-        { year: 1795, label: pl ? 'III rozbiór' : '3rd Partition', kind: 'event' },
-        { year: 1830, label: pl ? 'Powst. listop.' : 'Nov. Uprising', kind: 'war' },
-        { year: 1863, label: pl ? 'Powst. styczn.' : 'Jan. Uprising', kind: 'war' },
-        { year: 1914, label: pl ? 'I wojna św.' : 'WWI', kind: 'war' },
-        { year: 1918, label: pl ? 'Niepodległość' : 'Independence', kind: 'event' },
-        { year: 1939, label: pl ? 'II wojna św.' : 'WWII', kind: 'war' },
+        { year: 1795, label: m.thirdPartition, kind: 'event' },
+        { year: 1830, label: m.novUprising, kind: 'war' },
+        { year: 1863, label: m.janUprising, kind: 'war' },
+        { year: 1914, label: m.ww1, kind: 'war' },
+        { year: 1918, label: m.independence, kind: 'event' },
+        { year: 1939, label: m.ww2, kind: 'war' },
         { year: 1945, label: '1945', kind: 'event' },
         { year: 1989, label: '1989', kind: 'event' },
       ];
     case 'us':
       return [
-        { year: 1776, label: pl ? 'Niepodległość USA' : '1776', kind: 'event' },
-        { year: 1850, label: pl ? 'Spis 1850' : '1850 census', kind: 'census' },
-        { year: 1861, label: pl ? 'Wojna secesyjna' : 'Civil War', kind: 'war' },
+        { year: 1776, label: m.usIndependence, kind: 'event' },
+        { year: 1850, label: m.census1850, kind: 'census' },
+        { year: 1861, label: m.civilWar, kind: 'war' },
         { year: 1880, label: '1880', kind: 'census' },
         { year: 1900, label: '1900', kind: 'census' },
-        { year: 1917, label: pl ? 'I wojna św.' : 'WWI', kind: 'war' },
-        { year: 1929, label: pl ? 'Wielki kryzys' : 'Depression', kind: 'event' },
-        { year: 1941, label: pl ? 'II wojna św.' : 'WWII', kind: 'war' },
+        { year: 1917, label: m.ww1, kind: 'war' },
+        { year: 1929, label: m.depression, kind: 'event' },
+        { year: 1941, label: m.ww2, kind: 'war' },
       ];
     case 'world':
     default:
       return [
-        { year: 1789, label: pl ? 'Rew. francuska' : 'French Rev.', kind: 'event' },
-        { year: 1848, label: pl ? 'Wiosna Ludów' : '1848', kind: 'event' },
-        { year: 1914, label: pl ? 'I wojna św.' : 'WWI', kind: 'war' },
+        { year: 1789, label: m.frenchRev, kind: 'event' },
+        { year: 1848, label: m.rev1848, kind: 'event' },
+        { year: 1914, label: m.ww1, kind: 'war' },
         { year: 1918, label: '1918', kind: 'event' },
-        { year: 1939, label: pl ? 'II wojna św.' : 'WWII', kind: 'war' },
+        { year: 1939, label: m.ww2, kind: 'war' },
         { year: 1945, label: '1945', kind: 'event' },
-        { year: 1969, label: pl ? 'Księżyc' : 'Apollo 11', kind: 'event' },
+        { year: 1969, label: m.apollo11, kind: 'event' },
         { year: 1989, label: '1989', kind: 'event' },
       ];
   }

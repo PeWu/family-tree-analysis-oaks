@@ -6,8 +6,10 @@ import {
   getGaps,
   hubToFtaTree,
   lineOf,
+  normalizeLocale,
   paternal,
   recordCompletenessScore,
+  SUPPORTED_LOCALES,
 } from './index.js';
 
 function sampleHub(): HubData {
@@ -135,5 +137,26 @@ describe('family-tree-analysis-core', () => {
     expect(recordCompletenessScore(tree, tree.byId.get('I4')!)).toBeGreaterThan(
       recordCompletenessScore(tree, tree.byId.get('I5')!),
     );
+  });
+
+  it('normalizes BCP-47/POSIX locales and localizes lineOf for all 15 locales', () => {
+    expect(SUPPORTED_LOCALES).toHaveLength(15);
+    expect(normalizeLocale('pl-PL')).toBe('pl');
+    expect(normalizeLocale('pt_BR.UTF-8')).toBe('pt');
+    expect(normalizeLocale('  DE-at@euro ')).toBe('de');
+    expect(normalizeLocale('ja-JP')).toBe('en');
+    expect(normalizeLocale('')).toBe('en');
+    expect(normalizeLocale(undefined)).toBe('en');
+
+    expect(lineOf(5, 'en')).toBe("father's mother");
+    expect(lineOf(5, 'pl-PL')).toBe('ojciec → matka');
+
+    for (const loc of SUPPORTED_LOCALES) {
+      expect(normalizeLocale(loc)).toBe(loc);
+      expect(lineOf(1, loc).trim().length).toBeGreaterThan(0);
+      expect(lineOf(2, loc).trim().length).toBeGreaterThan(0);
+      expect(lineOf(3, loc).trim().length).toBeGreaterThan(0);
+      expect(lineOf(5, loc).trim().length).toBeGreaterThan(0);
+    }
   });
 });

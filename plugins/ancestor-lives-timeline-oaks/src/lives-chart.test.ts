@@ -3,8 +3,15 @@ import type { HubData } from '@oaksjs/plugin';
 import { createPlugin } from '@oaksjs/plugin';
 import { createMockPluginHost } from '@oaksjs/devtools';
 import { hubToFtaTree } from 'family-tree-analysis-core';
+import manifest from '../manifest.json' with { type: 'json' };
 import { createAncestorLivesTimelineCallbacks } from './controller.js';
-import { buildLives, getHistoricalMarkers, renderLivesSvg } from './lives-chart.js';
+import { getStrings, normalizeLocale, STRINGS, SUPPORTED_LOCALES } from './i18n.js';
+import {
+  buildLives,
+  getHistoricalMarkers,
+  renderLivesSvg,
+  type MarkerSetId,
+} from './lives-chart.js';
 
 const sampleHub: HubData = {
   people: [
@@ -132,5 +139,106 @@ describe('ancestor-lives-timeline-oaks', () => {
 
     host.close();
     handle.destroy();
+  });
+
+  it('supports all 15 locales with exact key and interpolated value parity', () => {
+    const expectedLocales = [
+      'bg',
+      'cs',
+      'de',
+      'en',
+      'es',
+      'fi',
+      'fr',
+      'hu',
+      'it',
+      'nl',
+      'pl',
+      'pt',
+      'ru',
+      'sv',
+      'uk',
+    ];
+    expect([...SUPPORTED_LOCALES]).toEqual(expectedLocales);
+    expect(Object.keys(STRINGS).sort()).toEqual(expectedLocales);
+
+    const en = STRINGS.en;
+    const enKeys = Object.keys(en).sort();
+    const enMarkerKeys = Object.keys(en.markers).sort();
+    const markerSets: MarkerSetId[] = ['world', 'uk', 'poland', 'us', 'none'];
+
+    for (const loc of expectedLocales) {
+      const s = getStrings(loc);
+      expect(s).toBe(STRINGS[loc as keyof typeof STRINGS]);
+      expect(getStrings(`${loc.toUpperCase()}-XX`)).toBe(s);
+      expect(getStrings(`${loc}_XX.UTF-8`)).toBe(s);
+      expect(Object.keys(s).sort()).toEqual(enKeys);
+      expect(Object.keys(s.markers).sort()).toEqual(enMarkerKeys);
+
+      for (const key of enKeys) {
+        const val = s[key as keyof typeof s];
+        const enVal = en[key as keyof typeof en];
+        expect(typeof val).toBe(typeof enVal);
+        if (typeof val === 'string') {
+          expect(val.trim().length, `${loc}.${key}`).toBeGreaterThan(0);
+        }
+      }
+      for (const key of enMarkerKeys) {
+        const val = s.markers[key as keyof typeof s.markers];
+        expect(val.trim().length, `${loc}.markers.${key}`).toBeGreaterThan(0);
+      }
+
+      for (const count of [0, 1, 2, 5, 21]) {
+        const withRoot = s.summary('Ada', count, 6);
+        const withoutRoot = s.summary('', count, 4);
+        expect(withRoot, `${loc}.summary(${count})`).toContain('Ada');
+        expect(withRoot, `${loc}.summary(${count})`).toContain(String(count));
+        expect(withRoot, `${loc}.summary(${count})`).toContain('6');
+        expect(withoutRoot, `${loc}.summary(${count})`).not.toContain('Ada');
+        expect(withoutRoot, `${loc}.summary(${count})`).toContain(String(count));
+        expect(withoutRoot, `${loc}.summary(${count})`).toContain('4');
+      }
+      expect(s.genLabel(0).trim().length).toBeGreaterThan(0);
+      expect(s.genLabel(3)).toContain('3');
+
+      for (const setId of markerSets) {
+        const enMarkers = getHistoricalMarkers(setId, 'en');
+        const locMarkers = getHistoricalMarkers(setId, loc);
+        expect(locMarkers.map((m) => [m.year, m.kind])).toEqual(
+          enMarkers.map((m) => [m.year, m.kind]),
+        );
+        for (const m of locMarkers) {
+          expect(m.label.trim().length).toBeGreaterThan(0);
+        }
+      }
+    }
+
+    expect(normalizeLocale('xx-YY')).toBe('en');
+    expect(getStrings('xx-YY')).toBe(en);
+    expect(getStrings('')).toBe(en);
+    expect(getStrings(undefined)).toBe(en);
+  });
+
+  it('provides localized manifest entries for all non-English locales within length limits', () => {
+    expect(manifest.title.length).toBeLessThanOrEqual(120);
+    expect(manifest.description.length).toBeLessThanOrEqual(500);
+
+    const nonEn = SUPPORTED_LOCALES.filter((l) => l !== 'en');
+    const locales = manifest.locales as Record<
+      string,
+      { title?: string; description?: string; readme?: string }
+    >;
+    expect(Object.keys(locales).sort()).toEqual([...nonEn]);
+
+    for (const loc of nonEn) {
+      const entry = locales[loc]!;
+      expect(typeof entry.title).toBe('string');
+      expect(typeof entry.description).toBe('string');
+      expect(entry.title!.trim().length, `manifest.${loc}.title`).toBeGreaterThan(0);
+      expect(entry.title!.length, `manifest.${loc}.title`).toBeLessThanOrEqual(120);
+      expect(entry.description!.trim().length, `manifest.${loc}.description`).toBeGreaterThan(0);
+      expect(entry.description!.length, `manifest.${loc}.description`).toBeLessThanOrEqual(500);
+      expect(entry.readme, `manifest.${loc}.readme`).toBeUndefined();
+    }
   });
 });
