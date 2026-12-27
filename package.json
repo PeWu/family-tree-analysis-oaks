@@ -1,6 +1,6 @@
 {
   "name": "family-tree-analysis-oaks",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.23.0",
@@ -19,7 +19,7 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@oaksjs/devtools": "^0.3.3",
+    "@oaksjs/devtools": "^1.0.0",
     "prettier": "^3.5.3",
     "typescript": "^5.8.3",
     "vitest": "^3.2.4"

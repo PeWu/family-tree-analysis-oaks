@@ -1,6 +1,6 @@
 {
   "name": "ancestor-lives-timeline-oaks",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -17,7 +17,7 @@
     "validate": "oaks validate --manifest dist/manifest.json"
   },
   "dependencies": {
-    "@oaksjs/plugin": "^0.1.8",
+    "@oaksjs/plugin": "^1.0.0",
     "family-tree-analysis-core": "workspace:*"
   }
 }

@@ -7,7 +7,7 @@ Offline [OAKS v1](https://github.com/PeWu/oaks) lifespan Gantt chart plugin port
 ## Plugin Manifest
 
 ```text
-https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.1/manifest.json
+https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v1.0.0/manifest.json
 ```
 
 ## Features

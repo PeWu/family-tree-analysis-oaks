@@ -6,7 +6,7 @@ Offline [OAKS v1](https://github.com/PeWu/oaks) genealogy visualization plugins 
 
 | Plugin                      | Directory                                                                      | Manifest URL                                                                                         |
 | :-------------------------- | :----------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
-| **Ancestor Lives Timeline** | [`plugins/ancestor-lives-timeline-oaks`](plugins/ancestor-lives-timeline-oaks) | `https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.1/manifest.json` |
+| **Ancestor Lives Timeline** | [`plugins/ancestor-lives-timeline-oaks`](plugins/ancestor-lives-timeline-oaks) | `https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v1.0.0/manifest.json` |
 
 ## Shared Package
 
