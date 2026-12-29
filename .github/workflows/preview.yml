@@ -1,0 +1,27 @@
+name: PR Preview (GitHub Pages)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to preview'
+        required: true
+        type: string
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  ancestor-lives-timeline-oaks:
+    uses: PeWu/oaks/.github/workflows/plugin-preview.yml@main
+    with:
+      pr_number: ${{ github.event.inputs.pr_number || '' }}
+      plugin_dir: plugins/ancestor-lives-timeline-oaks
+      pre_build_command: pnpm build:packages
